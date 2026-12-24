@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3d8">
+  <meta name="description" content="귀여운 그림 친구들과 함께하는 동요 감상 페이지.">
+  <title>달토끼 음악회 · 동요 감상</title>
+  <link rel="preload" as="image" href="assets/ghost-approach.gif">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="달토끼 음악회 홈">
+        <span class="brand-mark" aria-hidden="true">☾</span>
+        <span>달토끼 음악회</span>
+      </a>
+      <span class="top-note"><span class="note-dot" aria-hidden="true"></span>오늘의 작은 음악 시간</span>
+    </header>
+
+    <section class="intro-card" id="home" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">A LITTLE SONG, A LITTLE SURPRISE</p>
+        <h1 id="page-title">숲속 친구들과<br><span>손뼉 짝짝!</span></h1>
+        <p class="intro-description">그림 속 친구들과 함께 노래를 들어요.<br></p>
+        <div class="intro-actions">
+          <button class="button button-primary" id="startButton" type="button"><span aria-hidden="true">▶</span> 동요 시작하기</button>
+          <span class="tiny-caption">소리는 기기에서 직접 조절해 주세요</span>
+        </div>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <img class="intro-background" src="assets/배경사진.png" alt="푸른 하늘과 초원에 서 있는 어린이 친구들">
+      </div>
+    </section>
+
+    <section class="player-card" aria-label="동요 재생 화면">
+      <div class="player-heading">
+        <div>
+          <p class="eyebrow">NOW PLAYING</p>
+          <h2>숲속 손뼉 노래</h2>
+        </div>
+        <span class="status-pill" id="statusLabel"><span class="status-dot"></span> 재생 대기 중</span>
+      </div>
+
+      <div class="stage" id="stage" aria-live="polite" aria-label="PNG 그림 속 어린이 친구들이 노래에 맞춰 율동하는 장면">
+        <div class="stage-sky" aria-hidden="true">
+          <span class="stage-sun"></span><span class="stage-cloud stage-cloud-a"></span><span class="stage-cloud stage-cloud-b"></span>
+          <span class="sparkle sparkle-a">✦</span><span class="sparkle sparkle-b">✧</span><span class="sparkle sparkle-c">✦</span>
+        </div>
+        <div class="stage-title" id="stageTitle">노래가 시작되면 친구들이 나와요!</div>
+        <div class="animals" id="animals" aria-hidden="true">
+          <img class="kids-frame" id="kidsFrame" src="assets/frame0.png" alt="노래에 맞춰 율동하는 어린이 친구들">
+        </div>
+        <div class="ending-screen" id="endingScreen" aria-hidden="true">
+          <span class="ending-star" aria-hidden="true">✦</span>
+          <p class="eyebrow">THE SONG IS OVER</p>
+          <h3>음악회가 끝났어요</h3>
+          <p>다시 처음부터 들어볼까요?</p>
+          <button class="button button-primary" id="replayButton" type="button">↻ 다시 재생</button>
+        </div>
+        <div class="stage-vignette" aria-hidden="true"></div>
+      </div>
+
+      <div class="player-controls">
+        <div class="control-row">
+          <div class="transport-buttons">
+            <button class="button button-play" id="playPauseButton" type="button" disabled aria-label="동요 재생">▶ 재생</button>
+            <button class="button button-stop" id="stopButton" type="button" disabled>■ 종료</button>
+          </div>
+          <button class="button button-clap" id="clapButton" type="button" disabled aria-label="손뼉 치기">👏 나도 손뼉 치기</button>
+          <span class="time-label" id="timeLabel">0:00 <span>/</span> 0:00</span>
+        </div>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="동요 재생 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="player-hint" id="playerHint">노래의 “손뼉” 구절에 맞춰 노란 손뼉 버튼을 눌러 보세요!</p>
+      </div>
+      <audio id="songAudio" preload="metadata"></audio>
+      <audio id="horrorAudio" preload="auto"></audio>
+    </section>
+
+    <div class="ghost-scene" id="ghostScene" aria-hidden="true">
+      <img id="ghostGif" src="assets/ghost-approach.gif" alt="화면 전체로 다가오는 귀신 GIF">
+      <div class="ghost-fallback" aria-hidden="true"><span>👁</span><b>…</b></div>
+      <button class="button ghost-stop" id="ghostStopButton" type="button">■ 종료</button>
+    </div>
+
+    <footer class="page-footer">
+      <span>작은 숲속 음악회</span><span class="footer-separator" aria-hidden="true">✦</span><span>음원과 이미지는 직접 준비한 파일을 사용해 주세요.</span>
+    </footer>
+  </main>
+</body>
+</html>
